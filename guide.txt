@@ -1,0 +1,71 @@
+CARTEL FUTURE BOT - SETUP GUIDE
+================================
+
+1. SETUP
+--------
+Copy cartlefuturebot.env.example, rename it to cartlefuturebot.env
+and add:
+
+- Your Binance API key and secret
+- Your Discord bot token
+- Your signal channel ID and dashboard channel ID
+
+    BINANCE_API_KEY=your_api_key
+    BINANCE_API_SECRET=your_secret
+    DISCORD_TOKEN=your_bot_token
+
+    SIGNAL_CHANNEL_IDS=signal_channel_id
+    DASHBOARD_CHANNEL_ID=dashboard_channel_id
+
+    LEVERAGE=10
+    USDT_AMOUNT=5
+    TP_LEVEL=1
+    DEFAULT_TP_PERCENT=3.9
+
+- No spaces or quotes after "="
+- Multiple signal channels: 111,222
+
+
+2. RUN THE BOT
+--------------
+    pip install discord.py python-binance
+    python cartlefuturebot.py
+
+On a hosting panel, upload cartlefuturebot.py and cartlefuturebot.env to
+the same folder and set the startup file to cartlefuturebot.py.
+
+
+3. SETTINGS
+-----------
+    LEVERAGE            Leverage (10 = 10x)
+    USDT_AMOUNT         Margin per order (USDT)
+    TP_LEVEL            Which signal target to use as TP (1 = first, 3 = third)
+    DEFAULT_TP_PERCENT  TP % used when the signal has no targets
+
+Restart the bot after changing any setting.
+
+
+4. SIGNAL FORMAT
+----------------
+    Buying $TST
+    First buying: 0.01774 - 0.01780
+    Second buying: 0.01655
+    CMP: 0.01774
+    Scalp Targets:
+    3-5%
+    7-8%
+    Swing Target:
+    10%
+    15%
+    20%
+    Sl: 0.01585
+
+For this signal, TP_LEVEL: 1 = 3%, 2 = 7%, 3 = 10%, 4 = 15%, 5 = 20%
+(for a range like 3-5%, the lower value is used)
+
+
+SECURITY
+--------
+- Never share or upload cartlefuturebot.env to GitHub
+- Keep withdrawals OFF on your Binance API key
+- Futures trading is high risk, use at your own risk
